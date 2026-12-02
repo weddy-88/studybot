@@ -1,0 +1,7 @@
+{
+  "ping.response": "بونغ! {latency} مللي ثانية",
+  "settings.saved": "تم حفظ إعدادات الخادم.",
+  "components.confirmed": "تم تأكيد الإجراء.",
+  "database.connected": "مستودع قاعدة البيانات متاح.",
+  "errors.notFound": "تعذر العثور على العنصر المطلوب."
+}

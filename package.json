@@ -1,0 +1,61 @@
+{
+  "name": "elite-discord-handler",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A production-minded Discord handler with a persistent Temp VC system.",
+  "type": "commonjs",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch src/index.js",
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "start:check": "node --env-file-if-exists=.env src/scripts/startup-check.js",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write \"src/**/*.{js,json,md}\" \"tests/**/*.{js,md}\" \"docs/**/*.md\" \"*.{js,json,md,yml}\"",
+    "format:check": "prettier --check \"src/**/*.{js,json,md}\" \"tests/**/*.{js,md}\" \"docs/**/*.md\" \"*.{js,json,md,yml}\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prisma:generate": "prisma generate --schema src/database/prisma/schema.prisma",
+    "prisma:validate": "prisma validate --schema src/database/prisma/schema.prisma",
+    "prisma:migrate": "prisma db push --schema src/database/prisma/schema.prisma",
+    "prisma:deploy": "prisma db push --schema src/database/prisma/schema.prisma",
+    "prisma:seed": "node src/database/prisma/seed.js",
+    "commands:register": "node --env-file-if-exists=.env src/scripts/register-commands.js",
+    "locales:check": "node src/scripts/check-locales.js",
+    "healthcheck": "node src/scripts/healthcheck.js",
+    "postinstall": "npm run prisma:generate"
+  },
+  "dependencies": {
+    "@fontsource/big-shoulders-display": "^5.3.0",
+    "@fontsource/lalezar": "^5.3.0",
+    "@fontsource/readex-pro": "^5.3.0",
+    "@napi-rs/canvas": "^1.0.1",
+    "@prisma/client": "^6.8.2",
+    "bullmq": "^5.56.0",
+    "cloudinary": "^2.10.0",
+    "discord-html-transcripts": "3.2.0",
+    "discord.js": "^14.19.3",
+    "ioredis": "^5.6.1",
+    "mongodb": "^7.4.0",
+    "pino": "^9.7.0",
+    "playwright": "^1.65.2",
+    "read-excel-file": "^9.2.0",
+    "sharp": "^0.35.1",
+    "zod": "^3.25.28"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.28.0",
+    "eslint": "^9.28.0",
+    "eslint-config-prettier": "^10.1.5",
+    "globals": "^16.2.0",
+    "pino-pretty": "^13.0.0",
+    "prettier": "^3.5.3",
+    "prisma": "^6.8.2",
+    "vitest": "^4.1.9"
+  },
+  "overrides": {
+    "undici": "6.27.0"
+  }
+}

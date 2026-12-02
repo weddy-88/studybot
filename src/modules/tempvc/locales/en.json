@@ -1,0 +1,438 @@
+{
+  "commands": {
+    "help": {
+      "name": "help",
+      "description": "Show help information and usage guide for the TempVoice bot",
+      "title": "📖 TempVoice Help Center",
+      "description_text": "TempVoice is a premium localized infrastructure bot for dynamic, temporary voice rooms and optional linked text channels.\n\n### 🎮 How to use:\n1. Join the **Join to Create** voice channel.\n2. A private room will be instantly created for you and you will be auto-moved into it.\n3. A temporary text channel will also open up for you containing the **👑 Control Panel**.\n4. Use the buttons or modals on the Control Panel to customize your room settings instantly!\n\n### ⚙️ Available Slash Commands:\n- `/setup` - (Admin only) Initializes the category and Join to Create lobby.\n- `/help` - Displays this helpful guide.",
+      "footer": "TempVoice Premium Support Engine"
+    },
+    "setup": {
+      "name": "setup",
+      "description": "Initialize the TempVoice system in your guild",
+      "options": {
+        "category": "Category where temporary voice channels will be created",
+        "channel_name": "The name of the 'Join to Create' channel (e.g. Join To Create)"
+      },
+      "success": "TempVoice system successfully initialized! Created category: {category}, Join channel: {channel}.",
+      "already_configured": "TempVoice is already configured in this guild. Use `/panel` to manage or delete the existing setup.",
+      "failed": "❌ Setup failed: {error}"
+    },
+    "panel": {
+      "name": "panel",
+      "description": "Send the premium control panel to manage your voice channels",
+      "success": "Control panel sent to {channel}!",
+      "failed": "❌ Panel display failed: {error}",
+      "preview_not_owner": "🔒 Only the **bot owner** can configure the global panel.",
+      "basic_modal_title": "Edit Basic Info",
+      "field_title": "Title",
+      "placeholder_title": "Enter panel title",
+      "field_desc": "Description",
+      "placeholder_desc": "Enter panel description",
+      "field_color": "Hex Color (e.g. #2f3136)",
+      "placeholder_color": "#2f3136",
+      "invalid_color": "❌ Invalid hex color! Use format like #2f3136 or 2f3136.",
+      "basic_success": "✅ Global panel basic info updated! All active room panels have been refreshed.",
+      "author_modal_title": "Edit Author Section",
+      "field_author_name": "Author Name",
+      "placeholder_author_name": "Enter author name",
+      "field_author_icon": "Author Icon URL",
+      "placeholder_author_icon": "https://example.com/icon.png",
+      "author_success": "✅ Global panel author section updated! All active room panels have been refreshed.",
+      "footer_modal_title": "Edit Footer Section",
+      "field_footer_text": "Footer Text",
+      "placeholder_footer_text": "Enter footer text",
+      "field_footer_icon": "Footer Icon URL",
+      "placeholder_footer_icon": "https://example.com/icon.png",
+      "footer_success": "✅ Global panel footer section updated! All active room panels have been refreshed.",
+      "only_owner_emoji": "🔒 Only the **bot owner** can configure button emojis.",
+      "picker_cancel_label": "← Cancel / Go Back",
+      "picker_cancel_desc": "Return to the panel customizer preview",
+      "picker_placeholder": "Choose a button to configure...",
+      "picker_step1_content": "⚙️ **Emoji Picker — Step 1**\nSelect which room-panel button you want to assign a server emoji to:\n*(Buttons marked ✓ already have a custom emoji)*",
+      "picker_no_emojis": "❌ **No custom emojis found.**\nAdd some custom emojis and try again.",
+      "picker_remove_emoji": "🗑️ Remove Emoji (use default)",
+      "picker_remove_emoji_desc": "Reset this button back to its default emoji",
+      "picker_step2_placeholder": "Select emoji for: {button}",
+      "picker_step2_content": "⚙️ **Emoji Picker — Step 2**\nChoose a custom emoji to apply to the **{button}** button:",
+      "picker_source_placeholder": "Choose emoji source...",
+      "picker_source_content": "⚙️ **Emoji Source Selector**\nSelect the source of custom emojis you want to use for the panel buttons:",
+      "picker_source_bot_label": "Bot Emojis",
+      "picker_source_bot_desc": "Use emojis uploaded to the Discord Developer Portal.",
+      "picker_source_server_label": "Server Emojis",
+      "picker_source_server_desc": "Use custom emojis from this server.",
+      "picker_no_bot_emojis": "❌ **No application emojis found for this bot.**\nUpload some emojis in the Discord Developer Portal under your application's emoji section and try again.",
+      "picker_no_server_emojis": "❌ **No custom emojis found in this server.**\nAdd some custom emojis and try again.",
+      "picker_step2_bot_placeholder": "Select application emoji for: {button}",
+      "picker_step2_bot_content": "⚙️ **Emoji Picker — Bot Emojis**\nChoose an application emoji to apply to the **{button}** button:",
+      "picker_step2_server_placeholder": "Select server emoji for: {button}",
+      "picker_step2_server_content": "⚙️ **Emoji Picker — Server Emojis**\nChoose a server emoji to apply to the **{button}** button:",
+      "picker_step1_bot_placeholder": "Choose a button to configure (Bot Emojis)...",
+      "picker_step1_bot_content": "⚙️ **Emoji Picker — Bot Emojis**\nSelect which room-panel button you want to assign a bot application emoji to:\n*(Buttons marked ✓ already have a custom emoji)*",
+      "picker_step1_server_placeholder": "Choose a button to configure (Server Emojis)...",
+      "picker_step1_server_content": "⚙️ **Emoji Picker — Server Emojis**\nSelect which room-panel button you want to assign a server emoji to:\n*(Buttons marked ✓ already have a custom emoji)*",
+      "emoji_success_reset": "✅ Emoji for **{button}** reset to default.",
+      "emoji_success_set": "✅ Successfully updated emoji for **{button}**.",
+      "preview_main_title": "🛠️ **Global Panel Customizer**",
+      "preview_main_desc": "Changes made here will apply to **every server** the bot is in.\nEvery change is saved instantly — no save button needed."
+    },
+    "rename": {
+      "name": "rename",
+      "description": "Rename your temporary voice channel",
+      "options": {
+        "name": "New name for your voice channel"
+      },
+      "success": "Your channel has been renamed to **{name}**.",
+      "cooldown": "You can only rename your channel once every 5 minutes (Discord rate limit)."
+    },
+    "limit": {
+      "name": "limit",
+      "description": "Set a user limit for your voice channel",
+      "options": {
+        "limit": "Number of users (0 to remove limit, max 99)"
+      },
+      "success": "User limit set to **{limit}**.",
+      "success_removed": "User limit has been removed."
+    },
+    "lock": {
+      "name": "lock",
+      "description": "Lock your voice channel to prevent new members from joining",
+      "success": "Your channel is now locked. Only trusted or permitted users can join."
+    },
+    "unlock": {
+      "name": "unlock",
+      "description": "Unlock your voice channel to allow anyone to join",
+      "success": "Your channel is now unlocked. Anyone can join."
+    },
+    "hide": {
+      "name": "hide",
+      "description": "Hide your voice channel from the channel list",
+      "success": "Your channel is now hidden from other members."
+    },
+    "show": {
+      "name": "show",
+      "description": "Show your voice channel on the channel list",
+      "success": "Your channel is now visible to everyone."
+    },
+    "permit": {
+      "name": "permit",
+      "description": "Permit a user or role to join your channel",
+      "options": {
+        "target": "The user or role to permit"
+      },
+      "success": "Permitted {target} to join your voice channel."
+    },
+    "reject": {
+      "name": "reject",
+      "description": "Reject a user or role and prevent them from joining",
+      "options": {
+        "target": "The user or role to reject"
+      },
+      "success": "Rejected {target} from joining your voice channel."
+    },
+    "kick": {
+      "name": "kick",
+      "description": "Kick a member out of your voice channel",
+      "options": {
+        "user": "The user to kick"
+      },
+      "success": "Kicked {user} from your voice channel.",
+      "not_in_channel": "{user} is not in your voice channel.",
+      "no_members": "❌ There are no other members in your voice channel to kick.",
+      "success_15s": "✅ {user} has been kicked and cannot rejoin for 15 seconds.",
+      "self_kick": "❌ You cannot kick yourself from your own room!",
+      "bot_kick": "❌ You cannot kick the bot!"
+    },
+    "ban": {
+      "name": "ban",
+      "description": "Ban a user from joining your voice channel",
+      "options": {
+        "user": "The user to ban"
+      },
+      "success": "Banned {user} from your voice channel and kicked them."
+    },
+    "unban": {
+      "name": "unban",
+      "description": "Unban a user from joining your voice channel",
+      "options": {
+        "user": "The user to unban"
+      },
+      "success": "Unbanned {user} from your voice channel."
+    },
+    "claim": {
+      "name": "claim",
+      "description": "Claim ownership of this voice channel if the owner has left",
+      "success": "You are now the owner of this voice channel!",
+      "owner_present": "The owner is still in the voice channel.",
+      "not_temp": "This is not a temporary voice channel.",
+      "force_prompt": "Are you sure you want to take ownership of this room?",
+      "force_confirm": "Confirm",
+      "force_cancel": "Cancel",
+      "force_success": "✅ Force claim successful. You are now the owner of this room.",
+      "force_cancelled": "❌ Force claim cancelled."
+    },
+    "transfer": {
+      "name": "transfer",
+      "description": "Transfer ownership of your channel to another user",
+      "options": {
+        "user": "The user to transfer ownership to"
+      },
+      "success": "Ownership successfully transferred to {user}.",
+      "not_in_channel": "The new owner must be in the channel to transfer ownership.",
+      "self_transfer": "❌ You are already the owner of this channel!",
+      "bot_transfer": "❌ You cannot transfer ownership to the bot!"
+    },
+    "bitrate": {
+      "name": "bitrate",
+      "description": "Change the voice bitrate of your channel",
+      "options": {
+        "value": "Bitrate in kbps (e.g. 64, 96, 128, 256, 384)"
+      },
+      "success": "Channel bitrate set to **{value} kbps**.",
+      "invalid": "Please specify a valid bitrate support by your guild tier."
+    },
+    "invite": {
+      "name": "invite",
+      "description": "Invite a user to join your private room",
+      "options": {
+        "user": "User to invite"
+      },
+      "success": "Successfully sent an invitation to {user} to join your room!",
+      "blocked_all": "❌ {user} has blocked all TempVoice invitations. No access was granted.",
+      "blocked_inviter": "❌ {user} has blocked invitations from you. No access was granted.",
+      "cooldown": "✅ {user} can now join your room. I skipped the DM because you invited them recently.",
+      "dm_failed": "✅ {user} can now join your room, but I could not send them a DM.",
+      "partial_select": "⚠️ Access was granted to {users}, but their DM could not be sent or was skipped.",
+      "blocked_select": "❌ Invitations blocked by preferences for: {users}. No access was granted to them.",
+      "dm_title": "TempVoice Invitation",
+      "dm_message": "👑 **TempVoice Invitation!**\n\n{owner} has invited you to join their voice channel **{channel}**!\nClick here to join: {url}",
+      "dm_description": "{owner} invited you to join **{channel}** in **{guild}**.\n\nUse the link below to jump straight into the room:\n{url}",
+      "dm_content": "**{guild}** › **{channel}**\n{url}",
+      "dm_footer": "You can block this inviter or all future TempVoice invitations using the buttons below.",
+      "dm_block_inviter": "Block Inviter",
+      "dm_block_all": "Block Invites",
+      "block_inviter_success": "✅ This inviter can no longer send you TempVoice invitations.",
+      "block_all_success": "✅ All incoming TempVoice invitations are now blocked.",
+      "no_valid_users": "❌ No valid users were selected.",
+      "success_select": "✅ Successfully invited and granted trust status to: {users}! Invitations have been sent to their DMs."
+    },
+    "change": {
+      "name": "change",
+      "description": "Change bot preferences",
+      "options": {
+        "language": "Set your preferred language for the bot"
+      },
+      "success": "✅ Language changed successfully to **{lang}**.",
+      "invalid_language": "❌ Invalid language selected.",
+      "failed": "❌ Failed to change language preference."
+    },
+    "image": {
+      "name": "image",
+      "description": "Convert an uploaded image to a direct Discord CDN URL",
+      "success": "<:redcheck:820455379858489414> **Please copy the link below for use.**\nNote: **Do not** delete this message or channel — the image link may no longer be valid if you do so.\n\n<{url}>\n\n```text\n{url}\n```",
+      "invalid_file": "❌ Please upload a valid image file (PNG, JPG, JPEG, GIF, WEBP, SVG).",
+      "no_attachment": "❌ No attachment uploaded or invalid file."
+    },
+    "sendsettings": {
+      "name": "sendsettings",
+      "description": "Send the global Room Settings Control Panel to a specific text channel",
+      "success": "✅ Successfully deployed the permanent Room Settings Panel to {channel}!",
+      "no_permissions": "❌ I do not have permission to view, send messages, or embed links in {channel}.",
+      "invalid_channel": "❌ Please select a valid guild text channel.",
+      "failed": "❌ SendSettings failed: {error}"
+    },
+    "trust": {
+      "no_valid_users": "❌ No valid new users were selected.",
+      "success": "✅ Successfully granted trust status to: {users} in your room! They can now view and connect to your channel."
+    },
+    "untrust": {
+      "no_members": "❌ There are no trusted members in your room currently.",
+      "resolve_failed": "❌ Could not resolve any currently trusted members.",
+      "select_prompt": "➖ Select a user to remove trust status from your room:",
+      "success_untrust": "✅ Successfully removed trust status from **{tag}** in your room! Their custom permissions have been removed.",
+      "option_desc": "Remove trust status for {tag}",
+      "option_desc_simple": "Remove trust status"
+    },
+    "delete_chat": {
+      "success": "Clear Chat Done!",
+      "confirm_prompt": "**Are you sure?** -> All messages in your temporary voice room will be cleared. Please confirm using the button below.",
+      "clearing": "⏳ Clearing messages and rebuilding the panel..."
+    },
+    "check": {
+      "title": "Trusted Rooms Check",
+      "description": "The user {user} is trusted in **{count}** temporary rooms.",
+      "empty": "The user {user} is not trusted in any active or saved temporary rooms.",
+      "owner": "Owner",
+      "owner_id": "Owner ID",
+      "room": "Room",
+      "status": "Status",
+      "status_active": "Active",
+      "status_offline": "Offline",
+      "no_permission": "❌ You do not have permission to use this command."
+    },
+    "setupstaff": {
+      "placeholder": "Choose a permission group to configure...",
+      "owners_label": "Owners",
+      "owners_desc": "Configure privileged users with full owner-level permissions",
+      "staff_roles_label": "Staff Roles",
+      "staff_roles_desc": "Configure moderator/staff roles for staff-only commands",
+      "content": "⚙️ **Global Staff Configuration**\nSelect the permission group you want to modify:",
+      "owners_select_placeholder": "Select up to 15 users as privileged owners...",
+      "owners_select_content": "👑 **Privileged Owners Setup**\nSelect the users who should receive full bot-owner permissions across all servers.",
+      "owners_success": "✅ Successfully updated privileged owners.",
+      "staff_roles_select_placeholder": "Select up to 15 roles as staff...",
+      "staff_roles_select_content": "🛡️ **Staff Roles Setup**\nSelect the Discord roles whose members can use staff-only moderation commands.",
+      "staff_roles_success": "✅ Successfully updated staff roles."
+    }
+  },
+  "buttons": {
+    "rename": "Rename Channel",
+    "limit": "User Limit",
+    "privacy": "Channel Privacy",
+    "trust": "Trust User",
+    "untrust": "Untrust User",
+    "ban": "Ban User",
+    "unban": "Unban User",
+    "invite": "Invite",
+    "kick": "Kick User",
+    "cancel": "Cancel",
+    "claim": "Claim Ownership",
+    "transfer": "Transfer Ownership",
+    "delete_chat": "Delete Chat",
+    "back": "Back",
+    "save": "Save Changes"
+  },
+  "panel": {
+    "rename": "Rename",
+    "limit": "Set Limit",
+    "privacy": "Privacy",
+    "trust": "Trust",
+    "untrust": "Untrust",
+    "ban": "Ban",
+    "unban": "Unban",
+    "invite": "Invite",
+    "kick": "Kick",
+    "cancel": "Reset",
+    "claim": "Claim Ownership",
+    "transfer": "Transfer Ownership",
+    "clear_chat": "Clear Chat"
+  },
+  "modals": {
+    "rename": {
+      "title": "Rename Your Channel",
+      "placeholder": "Enter new channel name...",
+      "label": "Channel Name"
+    },
+    "limit": {
+      "title": "Set User Limit",
+      "placeholder": "Enter limit (0 to 99)...",
+      "label": "User Limit (0 = unlimited)"
+    },
+    "trust": {
+      "title": "Trust Member",
+      "placeholder": "Enter user ID or mention...",
+      "label": "Member to Trust"
+    },
+    "untrust": {
+      "title": "Untrust Member",
+      "placeholder": "Enter user ID or mention...",
+      "label": "Member to Untrust"
+    },
+    "ban": {
+      "title": "Ban Member",
+      "placeholder": "Enter user ID or mention...",
+      "label": "Member to Ban"
+    },
+    "unban": {
+      "title": "Unban Member",
+      "placeholder": "Enter user ID...",
+      "label": "Member ID to Unban"
+    },
+    "invite": {
+      "title": "Invite Member",
+      "placeholder": "Enter user ID or mention...",
+      "label": "Member to Invite"
+    },
+    "kick": {
+      "title": "Kick Member",
+      "placeholder": "Enter user ID or mention...",
+      "label": "Member to Kick"
+    },
+    "transfer": {
+      "title": "Transfer Ownership",
+      "placeholder": "Enter user ID or mention of new owner...",
+      "label": "New Owner"
+    }
+  },
+  "errors": {
+    "not_owner": "❌ You are not the owner or co-owner of this voice channel.",
+    "not_in_voice": "❌ You must be in your temporary voice channel to use this command.",
+    "no_config": "❌ The TempVoice system is not configured on this server.",
+    "permission_denied": "❌ You do not have permission to execute this action.",
+    "generic": "❌ An error occurred while processing your request. Please try again later.",
+    "rate_limited": "❌ Please slow down! You are being rate-limited.",
+    "invalid_input": "❌ Invalid input. Please check the value you entered and try again.",
+    "unknown_command": "❌ Unknown slash command.",
+    "unknown_button": "❌ Unknown button interaction."
+  },
+  "embeds": {
+    "panel": {
+      "title": "Private Room Settings",
+      "description": "Here is a quick guide to each button so you can control every private room option.",
+      "footer": "Use the buttons below to control each room setting.",
+      "fields": {
+        "owner": "Current Owner",
+        "members": "Active Members",
+        "settings": "Room Settings"
+      }
+    },
+    "status": {
+      "created": "✅ Created temporary voice channel **{channel}**.",
+      "deleted": "🧹 Deleted empty temporary voice channel **{channel}**."
+    }
+  },
+  "dashboard": {
+    "title": "TempVoice Control Panel",
+    "subtitle": "Premium Voice Room Management",
+    "theme": "Educational Premium Theme",
+    "description": "Manage your premium voice infrastructure channels with dynamic overrides, custom layouts, and a responsive educational interface style."
+  },
+  "panel_preview": {
+    "title_not_set": "🎛️ Control Panel Title (Not Set)",
+    "desc_not_set": "Panel description not set. Use the buttons below to customise.",
+    "basic_info": "✏️ Basic Info",
+    "author": "👤 Author",
+    "footer": "📜 Footer",
+    "image": "🖼️ Image",
+    "button_emojis": "⚙️ Button Emojis"
+  },
+  "privacy": {
+    "menu": {
+      "placeholder": "Choose channel privacy option",
+      "hide_label": "Hide Channel",
+      "hide_desc": "sets ViewChannel: false for @everyone",
+      "show_label": "Show Channel",
+      "show_desc": "sets ViewChannel: true for @everyone",
+      "lock_label": "Lock Channel",
+      "lock_desc": "sets Connect: false for @everyone",
+      "unlock_label": "Unlock Channel",
+      "unlock_desc": "sets Connect: true for @everyone",
+      "private_chat_label": "Private Chat",
+      "private_chat_desc": "Only trusted users can send messages in your private chat",
+      "public_chat_label": "Public Chat",
+      "public_chat_desc": "Everyone will have permission to view your private chats",
+      "content": "🛡️ Select a privacy configuration for your room:",
+      "hide_success": "**Now **Hidden <- {channel} <- **Update**",
+      "show_success": "**Now **Visible <- {channel} <- **Update**",
+      "lock_success": "**Now **Locked <- {channel} <- **Update**",
+      "unlock_success": "**Now **Unlocked <- {channel} <- **Update**",
+      "private_chat_success": "## **Updated!**\n-# Chat for **{channel}** is now locked (private).",
+      "public_chat_success": "## **Updated!**\n-# Chat for **{channel}** is no longer locked (public)."
+    }
+  },
+  "delete_room": {
+    "confirm_prompt": "**Are you sure?** -> Your temporary voice room will be deleted. Please confirm using the button below.",
+    "deleting": "⏳ Deleting room...",
+    "not_found": "❌ Room not found or already deleted."
+  }
+}

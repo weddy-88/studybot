@@ -1,0 +1,261 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String         @id @map("_id")
+  createdAt    DateTime       @default(now()) @map("created_at")
+  updatedAt    DateTime       @updatedAt @map("updated_at")
+  commandUsage CommandUsage[]
+  auditLogs    AuditLog[]
+
+  @@map("users")
+}
+
+model Guild {
+  id              String           @id @map("_id")
+  name            String?
+  createdAt       DateTime         @default(now()) @map("created_at")
+  updatedAt       DateTime         @updatedAt @map("updated_at")
+  settings        GuildSettings?
+  commandUsage    CommandUsage[]
+  featureFlags    FeatureFlag[]
+  auditLogs       AuditLog[]
+  tempVoiceConfig TempVoiceConfig?
+  tempVoiceRooms  TempVoiceRoom[]
+  tempVoiceStats  TempVoiceStats?
+  ignoredEntities IgnoredEntity[]
+
+  @@map("guilds")
+}
+
+model GuildSettings {
+  guildId      String @id @map("_id")
+  locale       String @default("en-US")
+  prefix       String @default("!")
+  staffRoleMap Json?  @map("staff_role_map")
+  staffRosterMap Json? @map("staff_roster_map")
+  guild        Guild  @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@map("guild_settings")
+}
+
+model TempVoiceConfig {
+  guildId           String   @id @map("_id")
+  categoryId        String   @map("category_id")
+  creatorChannelId  String   @unique @map("creator_channel_id")
+  logChannelId      String?  @map("log_channel_id")
+  panelChannelId    String?  @map("panel_channel_id")
+  panelMessageId    String?  @map("panel_message_id")
+  locale            String   @default("en-US")
+  defaultRoomName   String   @default("{username}'s Room") @map("default_room_name")
+  defaultUserLimit  Int      @default(0) @map("default_user_limit")
+  defaultBitrate    Int      @default(64000) @map("default_bitrate")
+  createTextChannel Boolean  @default(false) @map("create_text_channel")
+  staffRoleIds      String[] @default([]) @map("staff_role_ids")
+  enabled           Boolean  @default(true)
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+  guild             Guild    @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@map("temp_voice_configs")
+}
+
+model TempVoiceRoom {
+  channelId      String    @id @map("_id")
+  guildId        String    @map("guild_id")
+  textChannelId  String?   @unique @map("text_channel_id")
+  ownerId        String    @map("owner_id")
+  coOwnerIds     String[]  @default([]) @map("co_owner_ids")
+  trustedUserIds String[]  @default([]) @map("trusted_user_ids")
+  bannedUserIds  String[]  @default([]) @map("banned_user_ids")
+  invitedUserIds String[]  @default([]) @map("invited_user_ids")
+  trustedRoleIds String[]  @default([]) @map("trusted_role_ids")
+  bannedRoleIds  String[]  @default([]) @map("banned_role_ids")
+  locked         Boolean   @default(false)
+  hidden         Boolean   @default(false)
+  privateChat    Boolean   @default(false) @map("private_chat")
+  name           String
+  userLimit      Int       @default(0) @map("user_limit")
+  bitrate        Int       @default(64000)
+  panelMessageId String?   @map("panel_message_id")
+  lastRenamedAt  DateTime? @map("last_renamed_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+  guild          Guild     @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@unique([guildId, ownerId])
+  @@index([guildId])
+  @@map("temp_voice_rooms")
+}
+
+model TempVoiceGlobalConfig {
+  id           String   @id @default("global") @map("_id")
+  panel        Json?
+  ownerIds     String[] @default([]) @map("owner_ids")
+  staffRoleIds String[] @default([]) @map("staff_role_ids")
+  updatedBy    String?  @map("updated_by")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("temp_voice_global_configs")
+}
+
+model TempVoicePreference {
+  userId            String   @id @map("_id")
+  locale            String   @default("en-US")
+  roomName          String?  @map("room_name")
+  userLimit         Int      @default(0) @map("user_limit")
+  bitrate           Int      @default(64000)
+  locked            Boolean  @default(false)
+  hidden            Boolean  @default(false)
+  blockAllInvites   Boolean  @default(false) @map("block_all_invites")
+  blockedInviterIds String[] @default([]) @map("blocked_inviter_ids")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  @@map("temp_voice_preferences")
+}
+
+model RuntimeState {
+  key       String   @id @map("_id")
+  payload   Json?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("runtime_states")
+}
+
+model TempVoiceStats {
+  guildId      String   @id @map("_id")
+  roomsCreated Int      @default(0) @map("rooms_created")
+  roomsDeleted Int      @default(0) @map("rooms_deleted")
+  renames      Int      @default(0)
+  updatedAt    DateTime @updatedAt @map("updated_at")
+  guild        Guild    @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@map("temp_voice_stats")
+}
+
+model CommandUsage {
+  id         String   @id @default(cuid()) @map("_id")
+  command    String
+  userId     String   @map("user_id")
+  guildId    String?  @map("guild_id")
+  success    Boolean
+  durationMs Int      @map("duration_ms")
+  createdAt  DateTime @default(now()) @map("created_at")
+  user       User     @relation(fields: [userId], references: [id])
+  guild      Guild?   @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@index([command, createdAt])
+  @@map("command_usage")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid()) @map("_id")
+  guildId   String   @map("guild_id")
+  actorId   String?  @map("actor_id")
+  action    String
+  targetId  String?  @map("target_id")
+  metadata  Json?
+  createdAt DateTime @default(now()) @map("created_at")
+  guild     Guild    @relation(fields: [guildId], references: [id], onDelete: Cascade)
+  actor     User?    @relation(fields: [actorId], references: [id])
+
+  @@index([guildId, createdAt])
+  @@map("audit_logs")
+}
+
+model FeatureFlag {
+  id        String   @id @default(cuid()) @map("_id")
+  scope     String   @default("GLOBAL")
+  guildId   String?  @map("guild_id")
+  key       String
+  enabled   Boolean  @default(false)
+  payload   Json?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  guild     Guild?   @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@unique([scope, key])
+  @@index([key])
+  @@map("feature_flags")
+}
+
+model IgnoredEntity {
+  id        String   @id @default(cuid()) @map("_id")
+  guildId   String   @map("guild_id")
+  type      String   // "MEMBER" or "CHANNEL"
+  entityId  String   @map("entity_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  guild     Guild    @relation(fields: [guildId], references: [id], onDelete: Cascade)
+
+  @@unique([guildId, type, entityId])
+  @@map("ignored_entities")
+}
+
+model ScheduledUnban {
+  id                    String    @id @default(cuid()) @map("_id")
+  guildId               String    @map("guild_id")
+  userId                String    @map("user_id")
+  durationDays          Int       @map("duration_days")
+  dueAt                 DateTime  @map("due_at")
+  status                String    @default("SCHEDULED")
+  requestedById         String    @map("requested_by_id")
+  notifiedAt            DateTime? @map("notified_at")
+  notificationChannelId String?   @map("notification_channel_id")
+  notificationMessageId String?   @map("notification_message_id")
+  completedById         String?   @map("completed_by_id")
+  completedAt           DateTime? @map("completed_at")
+  lastExtendedById      String?   @map("last_extended_by_id")
+  extensionCount        Int       @default(0) @map("extension_count")
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+
+  @@unique([guildId, userId])
+  @@index([status, dueAt])
+  @@map("scheduled_unbans")
+}
+
+model CanUnbanRequest {
+  id                    String    @id @default(cuid()) @map("_id")
+  guildId               String    @map("guild_id")
+  userId                String    @map("user_id")
+  requestedById         String    @map("requested_by_id")
+  reason                String?
+  status                String    @default("PENDING")
+  scheduledUnbanId      String?   @map("scheduled_unban_id")
+  originalDueAt         DateTime? @map("original_due_at")
+  notificationChannelId String?   @map("notification_channel_id")
+  notificationMessageId String?   @map("notification_message_id")
+  decidedById           String?   @map("decided_by_id")
+  decidedAt             DateTime? @map("decided_at")
+  alreadyUnbanned       Boolean   @default(false) @map("already_unbanned")
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+
+  @@index([guildId, userId, status])
+  @@index([status, createdAt])
+  @@map("can_unban_requests")
+}
+
+model RoleOwnership {
+  id           String   @id @default(cuid()) @map("_id")
+  guildId      String   @map("guild_id")
+  userId       String   @map("user_id")
+  roleId       String   @map("role_id")
+  type         String
+  assignedById String   @map("assigned_by_id")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@unique([guildId, roleId])
+  @@index([guildId, userId])
+  @@index([guildId, type])
+  @@map("role_ownerships")
+}

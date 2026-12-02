@@ -1,0 +1,7 @@
+{
+  "ping.response": "Pong! {latency}ms",
+  "settings.saved": "Server settings were saved.",
+  "components.confirmed": "The action was confirmed.",
+  "database.connected": "The database repository is available.",
+  "errors.notFound": "The requested item could not be found."
+}
